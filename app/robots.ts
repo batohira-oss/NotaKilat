@@ -1,0 +1,10 @@
+import type { MetadataRoute } from "next";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://notakilat.id";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/akun", "/api/"] }],
+    sitemap: `${siteUrl}/sitemap.xml`
+  };
+}
